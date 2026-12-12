@@ -1,0 +1,55 @@
+# HANDOFF — openhugo (guion para nueva conversación)
+
+> Pega este archivo (o el bloque de abajo) al inicio de una sesión nueva de OpenCode para recuperar contexto en segundos.
+
+## Qué es esto
+
+Sitio estático de prueba con **Hugo v0.163 + Tailwind CSS v4** (sin tema externo) + **inspector visual propio** (`openhugo-devtools`) para editar clases en vivo y guardarlas directo en `layouts/`.
+
+## Arranque (un comando)
+
+```bash
+cd "/Users/javi/Documents/Proyecto predeterminado/openhugo"
+npm run dev        # lanza: hugo :1313 + bridge :3000 + tailwind watch
+```
+
+- Web: http://localhost:1313
+- Puente devtools: http://localhost:3000 (`/health`, `/visual-inspector.js`, `POST /save`)
+
+## Usar el inspector visual
+
+1. Hard refresh en el navegador (`Cmd+Shift+R`).
+2. Botón flotante: círculo negro 24px, centrado a la derecha (verde = modo inspección activo).
+3. Clic en él → modo inspección → clic en cualquier elemento → panel centrado con archivo fuente, jerarquía, clases coloreadas por categoría.
+4. Edita clases en vivo (se aplican al instante; el modo navegador de Tailwind compila clases nuevas) → **Guardar** → escribe en el `layouts/` correcto (splice quirúrgico, no rompe `{{ }}`).
+5. Si el elemento está en un `{{ range }}`, el panel avisa "afecta a N elementos" y edita la plantilla compartida.
+
+## Arquitectura clave
+
+- `assets/css/tailwind.css` — **fuente única de estilos**: tokens en `@theme`, componentes (`btn`, `card`, `badge`, `container-max`…) como `@utility`. NUNCA editar `static/css/tailwind.css` (es generado).
+- `layouts/_default/baseof.html` — inyecta el inspector y el modo navegador de Tailwind **solo si `hugo.IsServer`**.
+- `layouts/index.html`, `_default/list.html`, `_default/single.html`, `partials/header|footer.html`.
+- `content/` — MD con frontmatter (secciones: sobre, proyectos, blog, contacto).
+- `openhugo-devtools/` (repo hermano, en GitHub `javicocinitas/openhugo-devtools`, tag **v0.1.4**): `src/bridge.js` (puente), `src/public/visual-inspector.js` (cliente), `cli.js` (`devtools dev`). Docs: `README.md` + `DECISIONS.md` del paquete.
+
+## Reglas de coste (importante)
+
+- Modelo por defecto: **mistral-medium** (económico). Para arquitectura/refactor complejo: agente `senior` o `/model mistral/mistral-large-latest`.
+- **No leer archivos generados/grandes**: `node_modules/`, `public/`, `static/css/tailwind.css`, `static/js/tailwind-browser.js`, `package-lock.json`, logs. Ver `AGENTS.md` y `opencode.jsonc` (tool_output truncado, compactación auto, watcher ignore).
+- Sesiones cortas, una por tarea.
+
+## Backlog / próximos pasos
+
+1. **Componentes como partials de Hugo** (`layouts/partials/card.html`, `btn.html`…): el puente ya busca en todo `layouts/`, así que seguirá funcionando.
+2. **CMS Fase 2**: endpoint `/content` (listar/editar MD con frontmatter seguro), subida de imágenes a `static/img/`, git push automático, deploy vía GitHub Actions → Netlify/Cloudflare Pages.
+3. **Asistente IA en el panel** (placeholder ya puesto, "Próximamente").
+4. Modo claro/oscuro del sitio y del panel.
+
+## Repos
+
+- `github.com/javicocinitas/openhugo` (este proyecto, rama master, limpio)
+- `github.com/javicocinitas/openhugo-devtools` (tags v0.1.0–v0.1.4)
+
+## Prompt sugerido para la nueva sesión
+
+> "Proyecto openhugo (Hugo + Tailwind v4 + inspector visual openhugo-devtools v0.1.4). Lee HANDOFF.md y AGENTS.md. Arranca con `npm run dev` si no está corriendo. Hoy quiero: [TU TAREA]. No leas archivos generados; modelo medium salvo que pidas lo contrario."
