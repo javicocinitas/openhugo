@@ -5,3 +5,4 @@ resources/
 *.log
 .DS_Store
 themes/
+devtools.config.json
