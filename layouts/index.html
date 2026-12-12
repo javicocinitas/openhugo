@@ -20,11 +20,11 @@
     </div>
   </div>
 </section>
+<section class="section-py bg-gradient-to-r from-violet-600 via-purple-600 to-amber-500 text-white"><div class="container-max mx-auto text-center"><img src="/img/correr.webp" alt="" class="mx-auto mb-6 w-50 max-w-md rounded-lg">
+<h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Título de la sección</h2><p class="text-lg text-neutral-300 max-w-2xl mx-auto mb-8">Breve descripción de la sección para contextualizar el contenido.</p><a href="#" class="btn btn-primary btn-md bg-amber-500">Botón outline</a></div></section>
 
 {{/* Cuerpo libre del Markdown de _index.md */}}
-<section class="container-max mx-auto prose prose-lg max-w-none py-8">
-  {{ .Content }}
-</section>
+
 
 {{/* Grid de proyectos destacados */}}
 {{ $proyectos := first 3 (where site.RegularPages "Section" "proyectos") }}
@@ -35,7 +35,7 @@
     <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
       <div>
         <h2 class="text-3xl font-bold text-text tracking-tight">{{ $secProyectos.titulo }}</h2>
-        <p class="mt-2 text-text-secondary">{{ $secProyectos.subtitulo }}</p>
+        <p class="max-w-md">{{ $secProyectos.subtitulo }}</p>
       </div>
       <a href="{{ $secProyectos.enlace_url }}" class="text-sm font-medium text-primary hover:text-primary-hover flex items-center gap-1.5 transition-colors">
         {{ $secProyectos.enlace_texto }}

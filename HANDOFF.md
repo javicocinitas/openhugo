@@ -30,7 +30,9 @@ npm run dev        # lanza: hugo :1313 + bridge :3000 + tailwind watch
 - `layouts/_default/baseof.html` — inyecta el inspector y el modo navegador de Tailwind **solo si `hugo.IsServer`**.
 - `layouts/index.html`, `_default/list.html`, `_default/single.html`, `partials/header|footer.html`.
 - `content/` — MD con frontmatter (secciones: sobre, proyectos, blog, contacto).
-- `openhugo-devtools/` (repo hermano, en GitHub `javicocinitas/openhugo-devtools`, tag **v0.1.4**): `src/bridge.js` (puente), `src/public/visual-inspector.js` (cliente), `cli.js` (`devtools dev`). Docs: `README.md` + `DECISIONS.md` del paquete.
+- `openhugo-devtools/` (repo hermano, en GitHub `javicocinitas/openhugo-devtools`, **v0.2.0** en desarrollo vía `file:../openhugo-devtools`): `src/bridge.js` (puente), `src/public/visual-inspector.js` (cliente), `cli.js` (`devtools dev`). Docs: `README.md` + `DECISIONS.md` del paquete.
+- **v0.2.0 añade**: asistente IA en el panel (sección ✨ IA) — `POST /ai` hace de proxy a Mistral (key solo en `devtools.config.json`, en `.gitignore`, o `MISTRAL_API_KEY`; modelo `mistral-medium-latest` en el panel, large en OpenCode). La IA propone JSON (`insert`/`delete`/`classes`/`markdown`/`reply`) y el panel hace Previsualizar → Aplicar/Descartar. Al aplicar: `POST /insert-html`, `POST /delete` (permite borrar nodos con `{{ .Content }}`; bloquea solo plantillas de bloque desbalanceadas), `POST /save-markdown` (edita/crea `.md` en `content/`). Todas las escrituras usan splice por offsets + guardas.
+- **Regla de contenido**: layouts sin texto hardcodeado — los textos viven en `content/*.md` (frontmatter `[params...]` + cuerpo) y los layouts solo imprimen variables (`{{ .Params... }}`, `{{ .Content }}`).
 
 ## Reglas de coste (importante)
 
@@ -41,9 +43,10 @@ npm run dev        # lanza: hugo :1313 + bridge :3000 + tailwind watch
 ## Backlog / próximos pasos
 
 1. **Componentes como partials de Hugo** (`layouts/partials/card.html`, `btn.html`…): el puente ya busca en todo `layouts/`, así que seguirá funcionando.
-2. **CMS Fase 2**: endpoint `/content` (listar/editar MD con frontmatter seguro), subida de imágenes a `static/img/`, git push automático, deploy vía GitHub Actions → Netlify/Cloudflare Pages.
-3. **Asistente IA en el panel** (placeholder ya puesto, "Próximamente").
+2. **CMS Fase 2**: listar/editar MD con frontmatter seguro desde el panel (hoy solo vía IA con `markdown`), subida de imágenes a `static/img/` desde el panel (endpoint `/upload-image`), git push automático, deploy vía GitHub Actions → Netlify/Cloudflare Pages.
+3. ~~Asistente IA en el panel~~ → **hecho en v0.2.0** (Mistral medium vía proxy del puente).
 4. Modo claro/oscuro del sitio y del panel.
+5. Idiomas: un `content/` por lengua en `hugo.toml` (Hugo multilingüe nativo).
 
 ## Repos
 
