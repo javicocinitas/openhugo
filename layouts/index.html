@@ -41,7 +41,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {{ range $proyectos }}
       <article class="card group">
-        <div class="card-body">
+        <div class="card-body bg-sky-100 rounded-md">
           <h3 class="text-lg font-bold text-text group-hover:text-primary transition-colors mb-3">{{ .Title }}</h3>
           {{ if .Params.tags }}
           <div class="flex flex-wrap gap-2 mb-4">

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Modelo por defecto ECONÓMICO para edición de código/estilos.
+  // Para arquitectura/refactors complejos: /model mistral/mistral-large-latest
+  // o usa el agente "senior" definido abajo.
+  "model": "mistral/mistral-medium-latest",
+
+  // Agente con el modelo potente, para tareas complejas puntuales.
+  "agents": {
+    "senior": {
+      "description": "Arquitectura y refactors complejos con Mistral Large (más caro). Úsalo solo cuando lo necesites.",
+      "model": "mistral/mistral-large-latest",
+      "mode": "primary"
+    }
+  },
+
+  // No meter en el contexto salidas enormes de herramientas
+  // (evita que leer un CSS generado de 80KB o un log rompa el presupuesto).
+  "tool_output": {
+    "max_lines": 400,
+    "max_bytes": 20000
+  },
+
+  // Compactación automática del historial (equivalente a /compact de Claude Code).
+  "compaction": {
+    "auto": true,
+    "keep": { "tokens": 20000 },
+    "buffer": "20%"
+  },
+
+  // El watcher no vigila archivos grandes/generados (no gastan contexto ni tiempo).
+  "watcher": {
+    "ignore": [
+      "node_modules/**",
+      "public/**",
+      "resources/**",
+      "static/css/tailwind.css",
+      "static/js/tailwind-browser.js",
+      "package-lock.json",
+      "*.log",
+      ".hugo_build.lock"
+    ]
+  },
+
+  // Limita el tamaño de las imágenes adjuntas (capturas de pantalla cuestan tokens de visión).
+  "media": {
+    "image": {
+      "auto_resize": true,
+      "max_width": 1200,
+      "max_height": 1200,
+      "max_base64_bytes": 2097152
+    }
+  }
+}
