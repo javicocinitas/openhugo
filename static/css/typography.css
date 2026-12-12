@@ -27,10 +27,9 @@ body {
   font-optical-sizing: auto;
 }
 
-/* Títulos */
+/* Títulos: la fuente la pone Tailwind; el peso lo decide cada clase (font-*) */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-sans);
-  font-weight: 700;
   font-stretch: 100%;
 }
 
