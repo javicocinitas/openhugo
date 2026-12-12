@@ -1,0 +1,22 @@
+{
+  "name": "openhugo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "css:build": "tailwindcss -i assets/css/tailwind.css -o static/css/tailwind.css",
+    "css:watch": "tailwindcss -i assets/css/tailwind.css -o static/css/tailwind.css --watch",
+    "dev": "devtools dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "autoprefixer": "^10.7.1",
+    "concurrently": "^10.1.0",
+    "openhugo-devtools": "github:javicocinitas/openhugo-devtools#v0.1.1",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5"
+  }
+}

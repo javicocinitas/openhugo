@@ -1,0 +1,29 @@
+{{ define "main" }}
+<h1 class="mb-12 text-5xl font-black tracking-tight text-text text-center">{{ .Title }}</h1>
+<div class="prose prose-lg max-w-none mb-10">{{ .Content }}</div>
+
+{{ if .Pages }}
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  {{ range .Pages }}
+  <article class="card">
+    <div class="card-body">
+      {{ if .Params.tags }}
+      <div class="flex flex-wrap gap-2 mb-4">
+        {{ range .Params.tags }}
+        <span class="badge badge-neutral">{{ . }}</span>
+        {{ end }}
+      </div>
+      {{ end }}
+      <a href="{{ .RelPermalink }}" class="block">
+        <h2 class="text-xl font-bold text-text group-hover:text-primary transition-colors mb-2">{{ .Title }}</h2>
+      </a>
+      {{ if .Description }}
+      <p class="text-sm text-text-secondary mb-4">{{ .Description | truncate 160 }}</p>
+      {{ end }}
+      <time class="text-xs text-text-muted">{{ .Date.Format "2 de enero de 2006" }}</time>
+    </div>
+  </article>
+  {{ end }}
+</div>
+{{ end }}
+{{ end }}
