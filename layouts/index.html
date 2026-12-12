@@ -1,40 +1,44 @@
 {{ define "main" }}
 
-{{/* Hero section */}}
+{{/* Hero: estructura fija, todos los textos vienen del frontmatter de content/_index.md */}}
+{{ $hero := .Params.hero }}
 <section class="py-16">
   <div class="container-max mx-auto text-center">
     <div class="inline-flex items-center gap-2 px-3 py-1 mb-8 bg-primary-light text-primary-dark text-xs font-medium rounded-full uppercase tracking-wider">
-      Proyecto personal · openhugo
+      {{ $hero.etiqueta }}
     </div>
     <h1 class="text-5xl md:text-7xl font-bold text-text tracking-tight mb-6 leading-tight text-balance">
-      Hugo + OpenCode<br><span class="text-primary">sin dependencias de tema</span>
+      {{ $hero.titulo }}<br><span class="text-primary">{{ $hero.titulo_destacado }}</span>
     </h1>
     <p class="text-lg md:text-xl text-text-secondary max-w-2xl mx-auto mb-12 leading-relaxed">
-      Web de prueba para validar el flujo de trabajo con <strong>Hugo</strong> y <strong>OpenCode</strong>. Diseño construido desde cero con Tailwind CSS y tipografía variable Plus Jakarta Sans.
+      {{ $hero.subtitulo | safeHTML }}
     </p>
     <div class="flex flex-col sm:flex-row justify-center gap-4">
-      <a href="/proyectos/" class="btn btn-primary btn-md rounded-full">
-        Ver proyectos
-      </a>
-      <a href="/sobre/" class="btn btn-secondary btn-md bg-amber-300">
-        Sobre mí
-      </a>
+      {{ range $hero.botones }}
+      <a href="{{ .url }}" class="{{ .clase }}">{{ .texto }}</a>
+      {{ end }}
     </div>
   </div>
 </section>
 
+{{/* Cuerpo libre del Markdown de _index.md */}}
+<section class="container-max mx-auto prose prose-lg max-w-none py-8">
+  {{ .Content }}
+</section>
+
 {{/* Grid de proyectos destacados */}}
 {{ $proyectos := first 3 (where site.RegularPages "Section" "proyectos") }}
+{{ $secProyectos := .Params.proyectos }}
 {{ if $proyectos }}
 <section class="py-16 md:py-24 bg-white">
   <div class="container-max mx-auto">
     <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
       <div>
-        <h2 class="text-3xl font-bold text-text tracking-tight">Proyectos destacados</h2>
-        <p class="mt-2 text-text-secondary">Selección de trabajos recientes.</p>
+        <h2 class="text-3xl font-bold text-text tracking-tight">{{ $secProyectos.titulo }}</h2>
+        <p class="mt-2 text-text-secondary">{{ $secProyectos.subtitulo }}</p>
       </div>
-      <a href="/proyectos/" class="text-sm font-medium text-primary hover:text-primary-hover flex items-center gap-1.5 transition-colors">
-        Ver todos <span>→</span>
+      <a href="{{ $secProyectos.enlace_url }}" class="text-sm font-medium text-primary hover:text-primary-hover flex items-center gap-1.5 transition-colors">
+        {{ $secProyectos.enlace_texto }}
       </a>
     </div>
 
@@ -52,7 +56,7 @@
           {{ end }}
           <p class="text-sm text-text-secondary mb-6 line-clamp-2">{{ .Description | truncate 140 }}</p>
           <a href="{{ .RelPermalink }}" class="text-sm font-semibold text-primary hover:text-primary-hover flex items-center gap-1.5 mt-auto">
-            Leer caso<span>→</span>
+            {{ $secProyectos.leer_caso }}
           </a>
         </div>
       </article>
@@ -64,16 +68,17 @@
 
 {{/* Últimas entradas del blog */}}
 {{ $posts := first 3 (where site.RegularPages "Section" "blog") }}
+{{ $secBlog := .Params.blog }}
 {{ if $posts }}
 <section class="py-16 md:py-24">
   <div class="container-max mx-auto">
     <div class="text-center mb-10">
       <div>
-        <h2 class="text-3xl font-bold text-text tracking-tight">Últimas entradas</h2>
-        <p class="mt-2 text-text-secondary">Notas sueltas sobre diseño y desarrollo.</p>
+        <h2 class="text-3xl font-bold text-text tracking-tight">{{ $secBlog.titulo }}</h2>
+        <p class="mt-2 text-text-secondary">{{ $secBlog.subtitulo }}</p>
       </div>
-      <a href="/blog/" class="font-medium text-primary hover:text-primary-hover flex items-center justify-center gap-1.5 transition-colors w-fit mx-auto mt-6">
-        Ver blog <span>→</span>
+      <a href="{{ $secBlog.enlace_url }}" class="font-medium text-primary hover:text-primary-hover flex items-center justify-center gap-1.5 transition-colors w-fit mx-auto mt-6">
+        {{ $secBlog.enlace_texto }}
       </a>
     </div>
 
