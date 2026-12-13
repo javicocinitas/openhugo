@@ -62,6 +62,10 @@ npm run dev        # lanza: hugo :1313 + bridge :3000 + tailwind watch
 
 Un `console.log` de depuración seguía referenciando `hierEl` (eliminada en 0.6.2) → `ReferenceError` en `buildUI()` → el botón flotante nunca aparecía. Corregido y verificado en navegador real: consola limpia, botón presente, panel abre con las 3 pestañas y carga las clases bien.
 
+## v0.6.4 — Sin aviso de "cambio múltiple"
+
+El aviso daba falsos positivos (contaba repeticiones del selector en el DOM, no bucles reales). Quitado. Pendiente: que el puente detecte si el nodo está dentro de un `{{ range }}` leyendo el archivo (ver DECISIONS.md del paquete). La cabecera queda limpia: archivo + elemento + Copiar ref.
+
 ## Nota de cierre (2026-12-13)
 
 Experimento cerrado: el asistente IA del panel (v0.2.0) se retiró en v0.3.0 por inestabilidad estructural (errores de anidado/plantillas no asumibles en webs profesionales). El flujo definitivo y estable es **100% determinista**: inspector de clases (splice quirúrgico) + **Emmet** para bloques nuevos (v0.4.0) + **editor de content/** (v0.5.0, con validación de frontmatter y undo). Ver `DECISIONS.md` de `openhugo-devtools` (entrada de cierre). Si se usa IA en el futuro: sólo como chat aparte, nunca escribiendo archivos.
