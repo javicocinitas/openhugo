@@ -42,6 +42,10 @@ npm run dev        # lanza: hugo :1313 + bridge :3000 + tailwind watch
 - **No leer archivos generados/grandes**: `node_modules/`, `public/`, `static/css/tailwind.css`, `static/js/tailwind-browser.js`, `package-lock.json`, logs. Ver `AGENTS.md` y `opencode.jsonc` (tool_output truncado, compactación auto, watcher ignore).
 - Sesiones cortas, una por tarea.
 
+## Nota de cierre (2026-12-13)
+
+Experimento cerrado: el asistente IA del panel (v0.2.0) se retiró en v0.3.0 por inestabilidad estructural (errores de anidado/plantillas no asumibles en webs profesionales). El flujo definitivo y estable es **100% determinista**: inspector de clases (splice quirúrgico) + **Emmet** para bloques nuevos (v0.4.0) + **editor de content/** (v0.5.0, con validación de frontmatter y undo). Ver `DECISIONS.md` de `openhugo-devtools` (entrada de cierre). Si se usa IA en el futuro: sólo como chat aparte, nunca escribiendo archivos.
+
 ## Backlog / próximos pasos
 
 1. **Componentes como partials de Hugo** (`layouts/partials/card.html`, `btn.html`…): el puente ya busca en todo `layouts/`, así que seguirá funcionando.

@@ -10,7 +10,7 @@ slug = 'inicio'
 [params.hero]
 etiqueta = 'Proyecto personal · openhugo'
 titulo = 'Hugo + OpenCode'
-titulo_destacado = 'sin dependencias de tema'
+titulo_destacado = 'un proyecto sinsentido'
 subtitulo = 'Web de prueba para validar el flujo de trabajo con <strong>Hugo</strong> y <strong>OpenCode</strong>. Diseño construido desde cero con Tailwind CSS y tipografía variable Plus Jakarta Sans.'
 
 [[params.hero.botones]]
