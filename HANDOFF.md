@@ -47,6 +47,12 @@ npm run dev        # lanza: hugo :1313 + bridge :3000 + tailwind watch
 - **Pestañas**: Estilo (jerarquía + editor de clases; se abre siempre al seleccionar elemento), ＋ Bloque (Emmet), ✎ Textos (abrir editor de content/).
 - **Cabecera fija**: archivo + referencia corta del elemento (`section.card`) + botón **⧉ Copiar ref**, que copia un JSON `{ url, filePath, selector, index, matchCount, contentFile, outerHTML }` para pegarlo en una IA externa y que localice el elemento sin tocar el puente.
 
+## v0.6.1 — Ajustes de UI del panel
+
+- Cabecera: archivo + elemento corto + **Copiar ref** (botón pequeño, sin icono; copia el JSON para IA externa). Aviso de plantilla compartida en texto regular: "Cambio múltiple (N elementos)".
+- Pestaña Estilo: jerarquía sólo de los padres (sin repetir el elemento) + editor de clases con **una clase por línea** (fondo blanco, sin padding, semibold 14px; al guardar se unen con espacios).
+- Toasts y avisos sin emojis.
+
 ## Nota de cierre (2026-12-13)
 
 Experimento cerrado: el asistente IA del panel (v0.2.0) se retiró en v0.3.0 por inestabilidad estructural (errores de anidado/plantillas no asumibles en webs profesionales). El flujo definitivo y estable es **100% determinista**: inspector de clases (splice quirúrgico) + **Emmet** para bloques nuevos (v0.4.0) + **editor de content/** (v0.5.0, con validación de frontmatter y undo). Ver `DECISIONS.md` de `openhugo-devtools` (entrada de cierre). Si se usa IA en el futuro: sólo como chat aparte, nunca escribiendo archivos.
