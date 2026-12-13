@@ -30,9 +30,10 @@ npm run dev        # lanza: hugo :1313 + bridge :3000 + tailwind watch
 - `layouts/_default/baseof.html` — inyecta el inspector y el modo navegador de Tailwind **solo si `hugo.IsServer`**.
 - `layouts/index.html`, `_default/list.html`, `_default/single.html`, `partials/header|footer.html`.
 - `content/` — MD con frontmatter (secciones: sobre, proyectos, blog, contacto).
-- `openhugo-devtools/` (repo hermano, en GitHub `javicocinitas/openhugo-devtools`, **v0.4.0** en desarrollo vía `file:../openhugo-devtools`): `src/bridge.js` (puente), `src/emmet.js` (expansión Emmet), `src/public/visual-inspector.js` (cliente), `cli.js` (`devtools dev`). Docs: `README.md` + `DECISIONS.md` del paquete.
+- `openhugo-devtools/` (repo hermano, en GitHub `javicocinitas/openhugo-devtools`, **v0.5.0** en desarrollo vía `file:../openhugo-devtools`): `src/bridge.js` (puente), `src/emmet.js` (Emmet), `src/content.js` (listar/validar .md), `src/public/visual-inspector.js` (panel), `src/public/content-editor.html|js` (editor de content), `cli.js` (`devtools dev`). Docs: `README.md` + `DECISIONS.md` del paquete.
 - **v0.3.0 retiró el asistente IA** (inestable, rompía estructuras). Endpoints que quedan: `POST /save` (clases), `POST /delete` (bloquea solo plantillas de bloque desbalanceadas), `POST /insert-html` (rechaza `{{ }}`), `POST /save-markdown` (edita/crea `.md` en `content/`), `POST /emmet` (abreviatura → HTML). Todas las escrituras usan splice por offsets + guardas.
 - **v0.4.0 añade Emmet en el panel** (sección "＋ Bloque nuevo"): seleccionas un elemento, escribes la abreviatura (`sec>h2+p`), eliges posición (por defecto *después* del elemento), Previsualizar (en vivo) → Insertar (`/insert-html`). Snippets propios en `devtools.config.json` (`emmet.snippets`); por defecto solo `sec` → `section.container-max.section-py`.
+- **v0.5.0 añade el editor de content/**: página en `http://localhost:3000/content` (lista de .md con título, edición completa, vista previa markdown, nuevo .md con `draft=true`) y botón "✎ Textos (content/)" en el panel que abre el .md de la página actual. Guarda vía `/save-markdown` **validando el frontmatter TOML antes de escribir** (si está roto: 400 y archivo intacto) y `POST /undo-markdown` deshace la última edición.
 - **Regla de contenido**: layouts sin texto hardcodeado — los textos viven en `content/*.md` (frontmatter `[params...]` + cuerpo) y los layouts solo imprimen variables (`{{ .Params... }}`, `{{ .Content }}`).
 
 ## Reglas de coste (importante)
@@ -45,7 +46,7 @@ npm run dev        # lanza: hugo :1313 + bridge :3000 + tailwind watch
 
 1. **Componentes como partials de Hugo** (`layouts/partials/card.html`, `btn.html`…): el puente ya busca en todo `layouts/`, así que seguirá funcionando.
 2. **CMS Fase 2**: listar/editar MD con frontmatter seguro desde el panel (hoy solo vía IA con `markdown`), subida de imágenes a `static/img/` desde el panel (endpoint `/upload-image`), git push automático, deploy vía GitHub Actions → Netlify/Cloudflare Pages.
-3. ~~Asistente IA~~ → retirado en v0.3.0. **Emmet en el panel → hecho en v0.4.0** (bloques nuevos sobre `/insert-html`). Falta: **editor de `content/*.md`** (sobre `/save-markdown` + un GET para listar/leer los .md).
+3. ~~Asistente IA~~ → retirado en v0.3.0. **Emmet en el panel → hecho en v0.4.0**. **Editor de `content/*.md` → hecho en v0.5.0** (`/content` + `/content-list` + `/content-file` + `/save-markdown` con validación TOML + `/undo-markdown`).
 4. Modo claro/oscuro del sitio y del panel.
 5. Idiomas: un `content/` por lengua en `hugo.toml` (Hugo multilingüe nativo).
 
