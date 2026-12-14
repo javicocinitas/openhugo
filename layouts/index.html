@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{/* openhugo-devtools:dv-next=3 */}}
 
 {{/* Hero: estructura fija, todos los textos vienen del frontmatter de content/_index.md */}}
 {{ $hero := .Params.hero }}
@@ -6,10 +7,10 @@
     <div class="flex items-center gap-2 px-3 py-1 mb-8 bg-primary-light text-primary-dark text-xs font-medium rounded-full uppercase tracking-wider w-fit mx-auto">
       {{ $hero.etiqueta }}
     </div>
-    <h1 class="text-5xl md:text-7xl font-bold text-text tracking-tight mb-6 leading-tight text-balance text-center">
+    <h1 data-dv="1" class="text-3xl md:text-6xl font-bold text-text tracking-tight mb-6 leading-tight text-balance text-center">
       {{ $hero.titulo }}<br><span class="text-primary">{{ $hero.titulo_destacado }}</span>
     </h1>
-    <p class="text-lg md:text-xl text-text-secondary max-w-2xl mx-auto mb-12 leading-relaxed text-center">
+    <p data-dv="2" class="text-lg md:text-xl text-text-secondary max-w-xl mx-auto mb-12 leading-relaxed text-center">
       {{ $hero.subtitulo | safeHTML }}
     </p>
     <div class="flex flex-col sm:flex-row justify-center gap-4">
@@ -17,6 +18,15 @@
       <a href="{{ .url }}" class="{{ .clase }}">{{ .texto }}</a>
       {{ end }}
     </div>
+</section>
+<section class="container-max section-py">
+  <div class="caja">
+    <div>
+      <h2></h2>
+      <p></p>
+    </div>
+    <div><img src="" alt=""></div>
+  </div>
 </section>
 <section class="section-py bg-gradient-to-r from-sky-200 to-amber-100 text-white"><div class="container-max mx-auto text-center"><img src="/img/correr.webp" alt="" class="mx-auto mb-6 w-50 max-w-md rounded-lg">
 <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Título de la sección</h2><p class="text-lg text-text max-w-2xl mx-auto mb-8">Breve descripción de la sección para contextualizar el contenido.</p><a href="#" class="btn btn-primary btn-md bg-amber-500">Botón outline</a></div></section>
